@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine 💙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Serif+JP:wght@600&family=Poppins:wght@600&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:linear-gradient(135deg,#ffffff,#cce7ff);
+overflow:hidden;
+font-family:Arial,sans-serif;
+}
+
+/* SLIDER */
+.slider{
+width:100vw;
+height:100vh;
+position:relative;
+}
+
+.slide{
+position:absolute;
+width:100%;
+height:100%;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:40px;
+animation:fadeIn 1s ease;
+z-index:2;
+}
+
+.slide.active{
+display:flex;
+}
+
+h1{
+font-family:"Great Vibes",cursive;
+font-size:4rem;
+color:#1e3a5f;
+margin-bottom:20px;
+}
+
+.times-font p{
+font-family:"Times New Roman",serif;
+font-size:1.8rem;
+color:#2b4d73;
+max-width:800px;
+line-height:1.8;
+}
+
+.nonlatin h1{
+font-family:"Noto Serif JP",serif;
+font-size:3.3rem;
+letter-spacing:2px;
+}
+
+.poem{
+font-size:1.5rem;
+color:#2b4d73;
+line-height:1.8;
+max-width:800px;
+font-family:"Times New Roman",serif;
+}
+
+.last-slide h1{
+font-family:"Poppins",sans-serif;
+font-size:3.5rem;
+color:#003366;
+letter-spacing:2px;
+}
+
+/* BUTTON */
+.btn{
+position:fixed;
+bottom:30px;
+left:50%;
+transform:translateX(-50%);
+background:#4da6ff;
+border:none;
+padding:14px 35px;
+color:white;
+font-size:18px;
+border-radius:30px;
+cursor:pointer;
+z-index:3;
+}
+
+/* 💙 HEART STYLE */
+.heart{
+position:absolute;
+bottom:-20px;
+font-size:20px;
+animation:floatUp linear forwards;
+z-index:1;
+}
+
+@keyframes floatUp{
+0%{
+transform:translateY(0) scale(1);
+opacity:1;
+}
+100%{
+transform:translateY(-110vh) scale(1.6);
+opacity:0;
+}
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:scale(0.9);}
+to{opacity:1;transform:scale(1);}
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+h1{font-size:2.2rem;}
+.nonlatin h1{font-size:2rem;}
+.times-font p{font-size:1.1rem;}
+.poem{font-size:1rem;}
+.last-slide h1{font-size:2rem;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="slider">
+
+<div class="slide active nonlatin">
+<h1>Happy Valentine’s Day</h1>
+<p>For my special person 💙</p>
+</div>
+
+<div class="slide times-font">
+<p>
+The world will be beautiful if I am always with you.
+I haven’t known you for a long time yet, but I hope we stay together
+despite all the challenges we may face.
+</p>
+</div>
+
+<div class="slide nonlatin">
+<h1>Dekat Namun Terpisah</h1>
+<div class="poem">
+I smile while my heart is wounded,<br>
+We are close, yet the world separates our steps,<br>
+I am happy loving you through sadness,<br>
+Prayers unite us, beliefs separate us,<br>
+I hope for something that can never happen,<br>
+My heart is full, yet it feels empty,<br>
+You are present, but I cannot have you,<br>
+I am strong holding a love that weakens me,<br>
+We are together in a real distance,<br>
+I let you go while still loving you.
+</div>
+</div>
+
+<div class="slide times-font">
+<p>
+You are such a kind person, even though you like to tease me.
+I love everything about you, your actions, your eyes, and your smile.
+</p>
+</div>
+
+<div class="slide last-slide">
+<h1>HAPPY VALENTINE</h1>
+<h1>IVANDER 💙</h1>
+</div>
+
+</div>
+
+<button class="btn" onclick="nextSlide()">Next 💙</button>
+
+<script>
+let index=0;
+const slides=document.querySelectorAll(".slide");
+
+function nextSlide(){
+slides[index].classList.remove("active");
+index=(index+1)%slides.length;
+slides[index].classList.add("active");
+}
+
+/* 💙 CREATE BLUE HEART */
+function createHeart(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="💙";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(15+Math.random()*25)+"px";
+heart.style.animationDuration=(4+Math.random()*3)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},7000);
+}
+
+/* Interval heart spawn */
+setInterval(createHeart,400);
+</script>
+
+</body>
+</html>
